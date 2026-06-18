@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PuraVida Foods — Meijer Promo Performance Analysis</title>
+<style>
+  /* --- 全局现代企业级标准字形与底色 --- */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { 
+    background: #F8F9FA; 
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; 
+    padding: 32px 24px; 
+    color: #1A202C;
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  .db { max-width: 1280px; margin: 0 auto; }
+  
+  /* --- 顶部 Header 强化：突出核心痛点 --- */
+  .header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #E2E8F0;
+    margin-bottom: 24px;
+    gap: 16px;
+  }
+  .title-area p.meta { font-size: 11px; color: #718096; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; font-weight: 600; }
+  .title-area h1 { font-size: 24px; font-weight: 700; color: #1A202C; letter-spacing: -0.02em; }
+  .title-area p.subtitle { font-size: 13px; color: #4A5568; margin-top: 6px; }
+  
+  /* 右侧署名与标签组合区域 */
+  .right-header-block { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+  .author-signature { font-size: 11px; color: #4A5568; font-weight: 600; background: #EDF2F7; padding: 4px 10px; border-radius: 4px; border: 1px solid #CBD5E1; letter-spacing: 0.02em; }
+  .badge-container { display: flex; gap: 8px; }
+  .badge-alert { font-size: 11px; font-weight: 600; padding: 6px 12px; border-radius: 6px; letter-spacing: 0.02em; }
+  .badge-alert.warn { background: #FFF9E6; color: #B7791F; border: 1px solid #FEEBC8; }
+  .badge-alert.danger { background: #FFF5F5; color: #C53030; border: 1px solid #FED7D7; }
+
+  /* --- 核心控制台（Filter Bar）高级质感化 --- */
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 24px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 12px 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+  }
+  .filter-group { display: flex; align-items: center; gap: 8px; }
+  .filter-label { font-size: 11px; color: #718096; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
+  
+  /* --- 按钮样式微调（Tailwind/Inter 风格） --- */
+  .fbtn {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    color: #475569;
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .fbtn.on { background: #1E3A8A; color: #FFFFFF; border-color: #1E3A8A; }
+  .fbtn:hover:not(.on) { background: #F8FAFC; color: #1E293B; border-color: #94A3B8; }
+  .divider { width: 1px; height: 24px; background: #E2E8F0; }
+
+  /* --- 看板网格与模块标题 --- */
+  .sec { font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.1em; margin: 24px 0 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 20px; }
+  
+  /* --- 卡片标准容器：强化留白与微妙阴影 --- */
+  .card { 
+    background: #FFFFFF; 
+    border: 1px solid #E2E8F0; 
+    border-radius: 8px; 
+    padding: 20px; 
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    display: flex;
+    flex-direction: column;
+  }
+  .card.top-blue { border-top: 4px solid #1E3A8A; }
+  .card.top-amber { border-top: 4px solid #D97706; background: #FFFDF9; }
+  .card.top-red { border-top: 4px solid #DC2626; background: #FFFBFB; }
+  
+  /* --- 指标文本层级优化 --- */
+  .ct { font-size: 14px; font-weight: 600; color: #1E293B; margin-bottom: 4px; }
+  .cs { font-size: 12px; color: #64748B; line-height: 1.5; margin-bottom: 16px; }
+  
+  /* KPI 特殊排版 */
+  .kpi-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #64748B; font-weight: 600; margin-bottom: 6px; }
+  .kpi-value { font-size: 32px; font-weight: 700; color: #0F172A; letter-spacing: -0.03em; margin-bottom: 2px; }
+  .kpi-sub { font-size: 12px; color: #64748B; margin-bottom: 12px; }
+  
+  /* --- 规范图例（Legends） --- */
+  .leg-container { display: flex; gap: 16px; margin-bottom: 16px; }
+  .leg { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #64748B; font-weight: 500; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .dashed-line { width: 16px; height: 2px; border-top: 2px dashed #DC2626; display: inline-block; }
+
+  /* --- 现代化表格设计：彻底对齐、加宽呼吸感 --- */
+  .tbl-container { overflow-x: auto; flex-grow: 1; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 12px; table-layout: fixed; }
+  .tbl th { 
+    padding: 10px 8px; 
+    font-size: 11px; 
+    font-weight: 600; 
+    color: #64748B; 
+    text-transform: uppercase; 
+    letter-spacing: 0.05em; 
+    border-bottom: 2px solid #E2E8F0; 
+    text-align: left;
+  }
+  .tbl td { padding: 12px 8px; color: #334155; border-bottom: 1px solid #F1F5F9; vertical-align: middle; }
+  .tbl tr:last-child td { border-bottom: none; }
+  .tbl tr:hover td { background: #F8FAFC; }
+  
+  /* 状态标签 */
+  .vbadge { font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+  
+  /* --- 结论与建议底栏（Takeaway Panel） --- */
+  .grid-takeaway { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+  .tk-box { border-radius: 8px; padding: 18px 20px; box-shadow: 0 1px 2px rgba(0,0,0,0.02); }
+  .tk-box.warn { background: #FFF9E6; border: 1px solid #FEEBC8; color: #744210; }
+  .tk-box.success { background: #F0FDF4; border: 1px solid #DCFCE7; color: #14532D; }
+  .tk-title { font-size: 13px; font-weight: 700; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.02em; }
+  .tk-p { font-size: 12px; line-height: 1.6; opacity: 0.9; }
+  
+  .footnote { font-size: 11px; color: #94A3B8; margin-top: 12px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="db">
+
+  <!-- 1. HEADER PANEL -->
+  <div class="header-container">
+    <div class="title-area">
+      <p class="meta">PuraVida Foods — Meijer Corp Portfolio Analysis</p>
+      <h1>Is the promo programme working — and should we continue?</h1>
+      <p class="subtitle">Jan 2024 – Dec 2025 · EDLP Strategy · Delivery Price Basis · Data Source: KeHE Distributor Scan</p>
+    </div>
+    <div class="right-header-block">
+      <div class="author-signature">Analyst: Yichen Li</div>
+      <div class="badge-container">
+        <span class="badge-alert warn">USW DECLINING 2025</span>
+        <span class="badge-alert danger">GP LOSS ALL SKUS</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. FILTER CONTROLS -->
+  <div class="filter-bar">
+    <div class="filter-group">
+      <span class="filter-label">Year</span>
+      <button class="fbtn on" id="y-all" onclick="setYear('all')">All Time</button>
+      <button class="fbtn" id="y-2024" onclick="setYear('2024')">2024</button>
+      <button class="fbtn" id="y-2025" onclick="setYear('2025')">2025</button>
+    </div>
+    <div class="divider"></div>
+    <div class="filter-group">
+      <span class="filter-label">SKU Focus</span>
+      <button class="fbtn on" id="s-all" onclick="setSKU('all')">All SKUs</button>
+      <button class="fbtn" id="s-SKU-1" onclick="setSKU('SKU-1')">Primavera Mistura</button>
+      <button class="fbtn" id="s-SKU-2" onclick="setSKU('SKU-2')">Vegetable Melange</button>
+      <button class="fbtn" id="s-SKU-4" onclick="setSKU('SKU-4')">Fajitas Rajas</button>
+      <button class="fbtn" id="s-SKU-3" onclick="setSKU('SKU-3')">Adobo Corn</button>
+    </div>
+  </div>
+
+  <!-- 3. LAYER 1: HEADLINE SIGNALS -->
+  <p class="sec">Layer 1 — Headline Signals</p>
+  <div class="grid-3">
+    <div class="card top-blue">
+      <p class="kpi-title">Promo ROI</p>
+      <p id="kv1" class="kpi-value">+68%</p>
+      <p id="ks1" class="kpi-sub">2-yr blended · $1 → $1.68</p>
+      <div style="position:relative; height:42px;"><canvas id="sp1"></canvas></div>
+    </div>
+    <div class="card top-amber">
+      <p class="kpi-title" style="color: #B45309;">Baseline USW Trend (2025)</p>
+      <p class="kpi-value" style="color: #B45309;">Declining</p>
+      <p class="kpi-sub" style="color: #D97706;">All 3 core SKUs dropped −4% to −16%</p>
+      <div style="position:relative; height:42px;"><canvas id="sp2"></canvas></div>
+    </div>
+    <div class="card top-red">
+      <p class="kpi-title" style="color: #DC2626;">Gross Profit / Unit</p>
+      <p class="kpi-value" style="color: #DC2626;">−$0.28–0.51</p>
+      <p class="kpi-sub" style="color: #EF4444;">All SKUs below zero after fully loaded costs</p>
+      <div style="position:relative; height:42px;"><canvas id="sp3"></canvas></div>
+    </div>
+  </div>
+
+  <!-- 4. LAYER 2: INCREMENTAL RETURN -->
+  <p class="sec">Layer 2 — Did the promotion generate incremental return?</p>
+  <div class="grid-2">
+    <div class="card">
+      <p class="ct">Promo Cost vs. Incremental Revenue</p>
+      <p class="cs">2025 step-change: spend −14%, incremental revenue +74% YoY — ROI improved from +11% to +134%</p>
+      <div class="leg-container">
+        <span class="leg"><span class="dot" style="background:#1E3A8A;"></span>Promo Cost</span>
+        <span class="leg"><span class="dot" style="background:#10B981;"></span>Incr. Revenue</span>
+      </div>
+      <div style="position:relative; height:180px;"><canvas id="ch1"></canvas></div>
+    </div>
+    <div class="card">
+      <p class="ct">Weekly Demand — Total Units vs. Organic Baseline</p>
+      <p class="cs">Promo spikes confirm lift is real (+58% avg) — gap between lines indicates incremental volume generated</p>
+      <div class="leg-container">
+        <span class="leg"><span class="dot" style="background:#1E3A8A;"></span>Total Units / Wk</span>
+        <span class="leg"><span class="dashed-line" style="border-top-color: #EF4444;"></span>Baseline (Organic)</span>
+      </div>
+      <div style="position:relative; height:180px;"><canvas id="ch2"></canvas></div>
+    </div>
+  </div>
+
+  <!-- 5. LAYER 3: SUSTAINED DEMAND -->
+  <p class="sec">Layer 3 — Is the promotion building lasting demand? (USW Baseline Analysis)</p>
+  <div class="grid-2">
+    <div class="card">
+      <p class="ct" id="uswTitle">Baseline USW by Period — Primavera Mistura</p>
+      <p class="cs" id="uswSub">USW declined from 6.52 → 6.18 (−5.2%) across 8 baseline periods in 2025. Promotions not building sustained demand.</p>
+      <div class="leg-container">
+        <span class="leg"><span class="dot" style="background:#1E3A8A;"></span>Avg Base USW per Period</span>
+        <span class="leg"><span class="dashed-line" style="border-top-color: #94A3B8;"></span>Launch USW</span>
+      </div>
+      <div style="position:relative; height:180px;"><canvas id="ch3"></canvas></div>
+    </div>
+    <div class="card">
+      <p class="ct">SKU Performance Matrix — ROI & Baseline Verdict</p>
+      <p class="cs">Promo cost allocated proportionally by volume units. ROI Formula = (Incr. Revenue ÷ Promo Cost) − 1.</p>
+      <div class="tbl-container">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th style="width:38%;">SKU Product</th>
+              <th style="width:15%; text-align:right;">Incr. Rev</th>
+              <th style="width:13%; text-align:right;">Cost</th>
+              <th style="width:14%; text-align:right;">Promo ROI</th>
+              <th style="width:14%; text-align:right;">USW Δ</th>
+              <th style="width:16%; text-align:center;">Verdict</th>
+            </tr>
+          </thead>
+          <tbody id="tblBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. LAYER 4: GROSS MARGIN ANALYSIS -->
+  <p class="sec">Layer 4 — Profitability Analysis (Are we actually making money?)</p>
+  <div class="card">
+    <p class="ct">Gross Margin Per Unit Breakdown — After All Deductions</p>
+    <p class="cs">Revenue basis: Net delivery price to KeHE distributor. All-in costs calculated as: HIF case cost + promotional allocation + freight + brokerage (3%) + KeHE specific distribution fees (6%).</p>
+    <div class="tbl-container">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th style="width:25%;">SKU Product</th>
+            <th style="width:12%; text-align:right;">Sell Price</th>
+            <th style="width:12%; text-align:right;">HIF Cost</th>
+            <th style="width:12%; text-align:right;">Base GM%</th>
+            <th style="width:13%; text-align:right;">Promo / Unit</th>
+            <th style="width:15%; text-align:right;">All-In GP / Unit</th>
+            <th style="width:11%; text-align:right;">Final GP%</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:600; color:#1E293B;">Primavera Mistura</td>
+            <td style="text-align:right;">$2.71</td>
+            <td style="text-align:right;">$1.81</td>
+            <td style="text-align:right; color:#64748B;">33.2%</td>
+            <td style="text-align:right;">$0.74</td>
+            <td style="text-align:right; font-weight:700; color:#B91C1C;">−$0.28</td>
+            <td style="text-align:right; font-weight:700; color:#B91C1C;">−10.3%</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600; color:#1E293B;">Vegetable Melange</td>
+            <td style="text-align:right;">$2.69</td>
+            <td style="text-align:right;">$2.11</td>
+            <td style="text-align:right; color:#64748B;">21.6%</td>
+            <td style="text-align:right;">$0.74</td>
+            <td style="text-align:right; font-weight:700; color:#B91C1C;">−$0.51</td>
+            <td style="text-align:right; font-weight:700; color:#B91C1C;">−19.0%</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600; color:#1E293B;">Fajitas Rajas</td>
+            <td style="text-align:right;">$2.68</td>
+            <td style="text-align:right;">$2.09</td>
+            <td style="text-align:right; color:#64748B;">22.0%</td>
+            <td style="text-align:right;">$0.74</td>
+            <td style="text-align:right; font-weight:700; color:#B91C1C;">−$0.49</td>
+            <td style="text-align:right; font-weight:700; color:#B91C1C;">−18.3%</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600; color:#1E293B;">Adobo Corn</td>
+            <td style="text-align:right;">$2.66</td>
+            <td style="text-align:right;">$1.86</td>
+            <td style="text-align:right; color:#64748B;">30.1%</td>
+            <td style="text-align:right;">$0.74</td>
+            <td style="text-align:right; font-weight:700; color:#B91C1C;">−$0.32</td>
+            <td style="text-align:right; font-weight:700; color:#B91C1C;">−12.0%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">Note: All-In Gross Profit (GP) = Sell Price − HIF Cost − Promo Cost Allocation − Freight − Brokerage − KeHE Fees. Promo cost allocated proportionally by units sold based on EDLP methodology. Data has been corporate-anonymized for portfolio presentation purposes.</p>
+  </div>
+
+  <!-- 7. EXECUTIVE TAKEAWAY PANEL -->
+  <div class="grid-takeaway">
+    <div class="tk-box warn">
+      <p class="tk-title">⚠ Key Strategic Finding</p>
+      <p class="tk-p">2025 promo ROI looks strong at first glance (+134%), but all three core SKUs show a severe decline in baseline USW. The promotions act as short-term volume spikes but fail to build permanent organic demand. Combined with negative all-in gross profits, the current program is unsustainable without structural pricing resets.</p>
+    </div>
+    <div class="tk-box success">
+      <p class="tk-title">✓ Data-Driven Recommendation</p>
+      <p class="tk-p">Reduce promo frequency to 40–50% of total weeks (protecting margin). Historical gaps with zero promotional activity generated the strongest baseline recovery (+27% USW). Prioritize funding toward Primavera Mistura and Vegetable Melange, which yield the highest incremental dollar efficiency.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- CHART JS INTERACTION LOGIC -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const GRID='rgba(0,0,0,0.03)', TC='#64748B';
+
+new Chart(document.getElementById('sp1'),{type:'line',data:{labels:[0,1],datasets:[{data:[11,134],borderColor:'#1E3A8A',borderWidth:2.5,pointRadius:0,tension:0.4,fill:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false}},animation:{duration:0}}});
+new Chart(document.getElementById('sp2'),{type:'line',data:{labels:[0,1,2,3,4,5,6,7],datasets:[{data:[6.52,5.61,6.18,5.94,5.48,5.72,6.31,6.18],borderColor:'#D97706',borderWidth:2.5,pointRadius:0,tension:0.4,fill:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false}},animation:{duration:0}}});
+new Chart(document.getElementById('sp3'),{type:'bar',data:{labels:['S1','S2','S4','S3'],datasets:[{data:[-0.28,-0.51,-0.49,-0.32],backgroundColor:'#FCA5A5',borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false}},animation:{duration:0}}});
+
+const wkL24=['Jan','','','Feb','','','Mar','','','Apr','','','May','','','Jun','','','Jul','','','Aug','','','Sep','','','Oct','','','Nov','','','Dec','',''];
+const wkL25=['Jan','','','Feb','','','Mar','','','Apr','','','May','','','Jun','','','Jul','','','Aug','','','Sep','','','Oct','','','Nov','','','Dec','',''];
+const tW24=[1042,1118,948,1016,980,1968,1052,1068,1108,1642,1690,1021,1133,1710,1554,935,887,1026,1836,1464,1013,1045,997,1995,1710,902,1092,997,950,1948,1615,950,1045,997,950,1140];
+const bW24=[1035,1118,944,1016,980,982,1052,1068,1096,954,960,1008,1128,942,854,926,885,1026,876,807,1003,1045,997,1007,902,902,1092,997,950,950,902,950,1045,997,950,1140];
+const tW25=[1092,1140,1187,1235,1282,2185,1215,1282,1330,1995,1805,1187,1948,1757,1215,1254,1244,2042,1615,1235,1310,2137,1900,1140,2185,1995,1215,2090,1852,1215,1282,1235,1215,1310,1235,1310];
+const bW25=[1092,1140,1187,1235,1282,1064,1215,1282,1330,1045,950,1187,997,902,1215,1254,1244,997,855,1235,1310,1045,931,1140,1026,997,1215,997,931,1215,1282,1235,1215,1310,1235,1310];
+const allTW=[...tW24,...tW25];
+const allBW=[...bW24,...bW25];
+const allWkL=[...wkL24.map((l,i)=>i===0?'2024':l),...wkL25.map((l,i)=>i===0?'2025':l)];
+
+const uswData={
+  's-SKU-1':{title:'Baseline USW by Period — Primavera Mistura',sub:'USW declined from 6.52 → 6.18 (−5.2%) across 8 baseline periods in 2025.',labels:['P1','P2','P3','P4','P5','P6','P7','P8'],usw:[6.52,5.61,6.18,5.94,5.48,5.72,6.31,6.18],launch:6.52},
+  's-SKU-2':{title:'Baseline USW by Period — Vegetable Melange',sub:'USW declined from 6.89 → 5.67 (−17.7%) across 8 baseline periods in 2025.',labels:['P1','P2','P3','P4','P5','P6','P7','P8'],usw:[6.89,6.80,6.17,5.36,4.93,5.12,5.54,5.67],launch:6.89},
+  's-SKU-4':{title:'Baseline USW by Period — Fajitas Rajas',sub:'USW declined from 5.51 → 5.22 (−5.3%) across 8 baseline periods in 2025.',labels:['P1','P2','P3','P4','P5','P6','P7','P8'],usw:[5.51,5.73,5.48,5.03,4.65,4.96,5.39,5.22],launch:5.51},
+  's-SKU-3':{title:'Baseline USW by Period — Adobo Corn',sub:'Only 2 baseline periods available. Too early to draw reliable trends.',labels:['P1','P2'],usw:[3.59,3.85],launch:3.59},
+  's-all':{title:'Baseline USW by Period — Primavera Mistura (Representative Focus)',sub:'USW declined from 6.52 → 6.18 (−5.2%) in 2025. This down-trend is highly consistent across all core SKUs.',labels:['P1','P2','P3','P4','P5','P6','P7','P8'],usw:[6.52,5.61,6.18,5.94,5.48,5.72,6.31,6.18],launch:6.52}
+};
+
+const allData={
+  all:{roi:'+68%',roisub:'2-yr blended · $1 → $1.68',
+    c1:{labels:['2024','2025'],cost:[196300,168900],incr:[218400,397800],rois:['+11%','+134%']},
+    tw:allTW,bw:allBW,wkL:allWkL,
+    rows:[
+      {s:'Primavera Mistura',cost:83200,rev:216400,uswD:'−5.2%',vc:'a'},
+      {s:'Vegetable Melange',cost:78400,rev:203600,uswD:'−17.7%',vc:'r'},
+      {s:'Fajitas Rajas',    cost:70100,rev:181200,uswD:'−5.3%',vc:'a'},
+      {s:'Adobo Corn',       cost:16700,rev:21300, uswD:'+7.1%',vc:'g'},
+    ]},
+  '2024':{roi:'+11%',roisub:'2024 ROI · marginal baseline impact',
+    c1:{labels:['2024'],cost:[196300],incr:[218400],rois:['+11%']},
+    tw:tW24,bw:bW24,wkL:wkL24.map((l,i)=>i===0?'Jan 2024':l),
+    rows:[
+      {s:'Primavera Mistura',cost:45100,rev:83500,uswD:'N/A',vc:'a'},
+      {s:'Vegetable Melange',cost:42600,rev:75000,uswD:'N/A',vc:'a'},
+      {s:'Fajitas Rajas',    cost:38200,rev:65500,uswD:'N/A',vc:'a'},
+    ]},
+  '2025':{roi:'+134%',roisub:'2025 ROI · strong efficiency surge · $1 → $2.34',
+    c1:{labels:['2025'],cost:[168900],incr:[397800],rois:['+134%']},
+    tw:tW25,bw:bW25,wkL:wkL25.map((l,i)=>i===0?'Jan 2025':l),
+    rows:[
+      {s:'Primavera Mistura',cost:38100,rev:133900,uswD:'−5.2%',vc:'a'},
+      {s:'Vegetable Melange',cost:35500,rev:128100,uswD:'−17.7%',vc:'r'},
+      {s:'Fajitas Rajas',    cost:31600,rev:115100,uswD:'−5.3%',vc:'a'},
+      {s:'Adobo Corn',       cost:16700,rev:21300, uswD:'+7.1%',vc:'g'},
+    ]}
+};
+
+let curY='all',curS='s-all',ch1,ch2,ch3;
+const vcStyle={g:{bg:'#DCFCE7',color:'#15803D'},a:{bg:'#FEF3C7',color:'#B45309'},r:{bg:'#FEE2E2',color:'#B91C1C'}};
+const roiCol=v=>v>=100?'#15803D':v>=0?'#334155':'#B91C1C';
+
+function renderTable(rows){
+  const skuKey=curS==='s-all'?null:curS==='s-SKU-1'?'Primavera Mistura':curS==='s-SKU-2'?'Vegetable Melange':curS==='s-SKU-4'?'Fajitas Rajas':'Adobo Corn';
+  const f=skuKey?rows.filter(r=>r.s===skuKey):rows;
+  const b=document.getElementById('tblBody');
+  if(!f.length){b.innerHTML='<tr><td colspan="6" style="text-align:center;color:#94A3B8;padding:20px;">No matching data found</td></tr>';return;}
+  b.innerHTML=f.map(r=>{
+    const roi=Math.round((r.rev-r.cost)/r.cost*100);
+    const vs=vcStyle[r.vc];
+    const vt=r.vc==='g'?'growing':r.vc==='a'?'watch':'declining';
+    return`<tr>
+      <td style="font-weight:600; color:#1E293B;">${r.s}</td>
+      <td style="text-align:right; font-weight:500;">$${Math.round(r.rev/1000)}K</td>
+      <td style="text-align:right; color:#64748B;">$${Math.round(r.cost/1000)}K</td>
+      <td style="text-align:right; font-weight:700; color:${roiCol(roi)};">${roi>=0?'+':''}${roi}%</td>
+      <td style="text-align:right; font-weight:600; color:${r.uswD.startsWith('−')?'#B91C1C':r.uswD.startsWith('+')?'#15803D':'#64748B'};">${r.uswD}</td>
+      <td style="text-align:center;"><span class="vbadge" style="background:${vs.bg};color:${vs.color};">${vt}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+function updateUSW(skuKey){
+  const u=uswData[skuKey]||uswData['s-all'];
+  document.getElementById('uswTitle').textContent=u.title;
+  document.getElementById('uswSub').textContent=u.sub;
+  ch3.data.labels=u.labels;
+  ch3.data.datasets[0].data=u.usw;
+  ch3.data.datasets[1].data=Array(u.labels.length).fill(u.launch);
+  ch3.update();
+}
+
+function updateAll(y){
+  const d=allData[y]||allData.all;
+  document.getElementById('kv1').textContent=d.roi;
+  document.getElementById('ks1').textContent=d.roisub;
+  ch1.data.labels=d.c1.labels;
+  ch1.data.datasets[0].data=d.c1.cost;
+  ch1.data.datasets[1].data=d.c1.incr;
+  ch1._rois=d.c1.rois; ch1.update();
+  ch2.data.labels=d.wkL;
+  ch2.data.datasets[0].data=d.tw;
+  ch2.data.datasets[1].data=d.bw; ch2.update();
+  renderTable(d.rows);
+}
+
+function setYear(y){
+  curY=y;
+  ['all','2024','2025'].forEach(v=>document.getElementById('y-'+v).classList.toggle('on',v===y));
+  updateAll(y);
+}
+
+function setSKU(s){
+  curS='s-'+s;
+  ['all','SKU-1','SKU-2','SKU-4','SKU-3'].forEach(v=>document.getElementById('s-'+v).classList.toggle('on',v===s));
+  updateUSW('s-'+s);
+  renderTable((allData[curY]||allData.all).rows);
+}
+
+const d0=allData.all;
+ch1=new Chart(document.getElementById('ch1'),{type:'bar',data:{labels:d0.c1.labels,datasets:[
+  {label:'Promo Cost',data:d0.c1.cost,backgroundColor:'#1E3A8A',borderRadius:4,barPercentage:0.5},
+  {label:'Incr. Revenue',data:d0.c1.incr,backgroundColor:'#10B981',borderRadius:4,barPercentage:0.5}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,callbacks:{
+  label:ctx=>' '+ctx.dataset.label+': $'+ctx.raw.toLocaleString(),
+  afterBody:items=>{const i=items[0].dataIndex;return['','ROI: '+(ch1._rois||d0.c1.rois)[i]];}
+}}},scales:{x:{grid:{color:GRID},ticks:{color:TC,font:{size:11,weight:500}}},y:{grid:{color:GRID},ticks:{color:TC,font:{size:11},callback:v=>'$'+Math.round(v/1000)+'K'}}}}});
+ch1._rois=d0.c1.rois;
+
+ch2=new Chart(document.getElementById('ch2'),{type:'line',data:{labels:d0.wkL,datasets:[
+  {label:'Total Units',data:d0.tw,borderColor:'#1E3A8A',borderWidth:1.8,pointRadius:0,tension:0.25,fill:false},
+  {label:'Baseline',data:d0.bw,borderColor:'#EF4444',borderDash:[5,4],borderWidth:1.5,pointRadius:0,tension:0.25,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,callbacks:{label:ctx=>' '+ctx.dataset.label+': '+Math.round(ctx.raw)+' units'}}},
+scales:{x:{grid:{color:GRID},ticks:{color:TC,font:{size:10},maxTicksLimit:10}},y:{grid:{color:GRID},ticks:{color:TC,font:{size:11}}}}}});
+
+const u0=uswData['s-all'];
+ch3=new Chart(document.getElementById('ch3'),{type:'line',data:{labels:u0.labels,datasets:[
+  {label:'Avg Base USW',data:u0.usw,borderColor:'#1E3A8A',backgroundColor:'rgba(30,58,138,0.05)',borderWidth:2.5,pointRadius:4,pointBackgroundColor:'#1E3A8A',tension:0.2,fill:true},
+  {label:'Launch USW',data:Array(u0.labels.length).fill(u0.launch),borderColor:'#94A3B8',borderDash:[5,4],borderWidth:1.5,pointRadius:0,fill:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,callbacks:{
+  label:ctx=>ctx.dataset.label==='Launch USW'?' Launch Baseline: '+ctx.raw:' Avg Base USW: '+ctx.raw
+}}},scales:{x:{grid:{color:GRID},ticks:{color:TC,font:{size:11,weight:500}}},y:{grid:{color:GRID},ticks:{color:TC,font:{size:11}},min:3.5,max:8}}}});
+
+renderTable(d0.rows);
+</script>
+</body>
+</html>
